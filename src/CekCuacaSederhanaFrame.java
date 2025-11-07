@@ -1,12 +1,18 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
 
-/**
- *
- * @author siti maulida rahmah
- */
+import java.sql.Connection;
+import java.awt.Image;
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.IOException;
+import javax.swing.ImageIcon;
+import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
+
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+
 public class CekCuacaSederhanaFrame extends javax.swing.JFrame {
 
     /**
@@ -14,6 +20,27 @@ public class CekCuacaSederhanaFrame extends javax.swing.JFrame {
      */
     public CekCuacaSederhanaFrame() {
         initComponents();
+
+        setTitle("Aplikasi Cek Cuaca");
+        loadKotaFavorit();
+
+        tblRiwayat.setModel(new javax.swing.table.DefaultTableModel(
+                new Object[][]{},
+                new String[]{
+                    "Kota", "Kondisi", "Suhu", "Angin", "Kelembapan"
+                }
+        ));
+        loadRiwayatCuaca();
+
+        cmbKotaFavorit.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                Object selectedItem = cmbKotaFavorit.getSelectedItem();
+                if (selectedItem != null) {
+                    txtNamaKota.setText(selectedItem.toString());
+                }
+            }
+        });
+
     }
 
     /**
@@ -25,21 +52,599 @@ public class CekCuacaSederhanaFrame extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        jScrollPane1 = new javax.swing.JScrollPane();
+        jTable1 = new javax.swing.JTable();
+        jPanel1 = new javax.swing.JPanel();
+        lbljudul = new javax.swing.JLabel();
+        jPanel2 = new javax.swing.JPanel();
+        jPanel3 = new javax.swing.JPanel();
+        lblinput = new javax.swing.JLabel();
+        txtNamaKota = new javax.swing.JTextField();
+        btnCekCuaca = new javax.swing.JButton();
+        btnTambahFavorit = new javax.swing.JButton();
+        jLabel3 = new javax.swing.JLabel();
+        cmbKotaFavorit = new javax.swing.JComboBox<>();
+        jPanel9 = new javax.swing.JPanel();
+        jScrollPane2 = new javax.swing.JScrollPane();
+        tblRiwayat = new javax.swing.JTable();
+        jPanel10 = new javax.swing.JPanel();
+        lblRiwayatPencarian = new javax.swing.JLabel();
+        btnSimpanCSV = new javax.swing.JButton();
+        btnMuatCSV = new javax.swing.JButton();
+        jPanel11 = new javax.swing.JPanel();
+        lblGambar = new javax.swing.JLabel();
+        lblNamaKota = new javax.swing.JLabel();
+        lblKondisi = new javax.swing.JLabel();
+        jPanel5 = new javax.swing.JPanel();
+        lblAngin = new javax.swing.JLabel();
+        jLabel1 = new javax.swing.JLabel();
+        jPanel6 = new javax.swing.JPanel();
+        lblKelembapan = new javax.swing.JLabel();
+        jLabel2 = new javax.swing.JLabel();
+        jPanel4 = new javax.swing.JPanel();
+        jLabel4 = new javax.swing.JLabel();
+        lblSuhu = new javax.swing.JLabel();
+
+        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "Title 1", "Title 2", "Title 3", "Title 4"
+            }
+        ));
+        jScrollPane1.setViewportView(jTable1);
+
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+        jPanel1.setBackground(new java.awt.Color(57, 51, 129));
+        jPanel1.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.CENTER, 15, 15));
+
+        lbljudul.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        lbljudul.setForeground(new java.awt.Color(255, 255, 255));
+        lbljudul.setText("Aplikasi Cek Cuaca Sederhana");
+        jPanel1.add(lbljudul);
+
+        getContentPane().add(jPanel1, java.awt.BorderLayout.NORTH);
+
+        jPanel2.setBackground(new java.awt.Color(236, 243, 255));
+
+        jPanel3.setBackground(new java.awt.Color(255, 255, 255));
+
+        lblinput.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lblinput.setText("Masukkan nama kota:");
+
+        btnCekCuaca.setBackground(new java.awt.Color(67, 92, 165));
+        btnCekCuaca.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnCekCuaca.setForeground(new java.awt.Color(255, 255, 255));
+        btnCekCuaca.setText("Cek Cuaca");
+        btnCekCuaca.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnCekCuacaActionPerformed(evt);
+            }
+        });
+
+        btnTambahFavorit.setBackground(new java.awt.Color(67, 92, 165));
+        btnTambahFavorit.setFont(new java.awt.Font("Tahoma", 1, 11)); // NOI18N
+        btnTambahFavorit.setForeground(new java.awt.Color(255, 255, 255));
+        btnTambahFavorit.setText("Tambah Favorit");
+        btnTambahFavorit.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnTambahFavoritActionPerformed(evt);
+            }
+        });
+
+        jLabel3.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        jLabel3.setText("Lokasi Favorit");
+
+        javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
+        jPanel3.setLayout(jPanel3Layout);
+        jPanel3Layout.setHorizontalGroup(
+            jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel3Layout.createSequentialGroup()
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addGroup(jPanel3Layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(cmbKotaFavorit, javax.swing.GroupLayout.PREFERRED_SIZE, 259, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel3Layout.createSequentialGroup()
+                        .addGap(17, 17, 17)
+                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(jLabel3)
+                            .addComponent(txtNamaKota)
+                            .addComponent(lblinput)
+                            .addComponent(btnCekCuaca, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(btnTambahFavorit, javax.swing.GroupLayout.DEFAULT_SIZE, 259, Short.MAX_VALUE))))
+                .addContainerGap(32, Short.MAX_VALUE))
         );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+        jPanel3Layout.setVerticalGroup(
+            jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel3Layout.createSequentialGroup()
+                .addGap(14, 14, 14)
+                .addComponent(lblinput)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(txtNamaKota, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(btnCekCuaca, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(btnTambahFavorit, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(jLabel3)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(cmbKotaFavorit, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(48, Short.MAX_VALUE))
         );
+
+        jPanel9.setBackground(new java.awt.Color(255, 255, 255));
+
+        tblRiwayat.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null}
+            },
+            new String [] {
+                "Title 1", "Title 2", "Title 3", "Title 4", "Title 5"
+            }
+        ));
+        tblRiwayat.setShowGrid(true);
+        jScrollPane2.setViewportView(tblRiwayat);
+
+        jPanel10.setBackground(new java.awt.Color(52, 74, 164));
+
+        lblRiwayatPencarian.setFont(new java.awt.Font("Roboto", 1, 18)); // NOI18N
+        lblRiwayatPencarian.setForeground(new java.awt.Color(255, 255, 255));
+        lblRiwayatPencarian.setText(" Riwayat Pencarian Cuaca");
+
+        btnSimpanCSV.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnSimpanCSV.setText("Simpan CSV");
+        btnSimpanCSV.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnSimpanCSVActionPerformed(evt);
+            }
+        });
+
+        btnMuatCSV.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnMuatCSV.setText("Muat CSV");
+        btnMuatCSV.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnMuatCSVActionPerformed(evt);
+            }
+        });
+
+        javax.swing.GroupLayout jPanel10Layout = new javax.swing.GroupLayout(jPanel10);
+        jPanel10.setLayout(jPanel10Layout);
+        jPanel10Layout.setHorizontalGroup(
+            jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel10Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(lblRiwayatPencarian)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(btnSimpanCSV)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(btnMuatCSV)
+                .addContainerGap())
+        );
+        jPanel10Layout.setVerticalGroup(
+            jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel10Layout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGroup(jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(lblRiwayatPencarian, javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(btnSimpanCSV, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(btnMuatCSV, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addGap(10, 10, 10))
+        );
+
+        javax.swing.GroupLayout jPanel9Layout = new javax.swing.GroupLayout(jPanel9);
+        jPanel9.setLayout(jPanel9Layout);
+        jPanel9Layout.setHorizontalGroup(
+            jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel9Layout.createSequentialGroup()
+                .addGap(18, 18, 18)
+                .addGroup(jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 760, Short.MAX_VALUE)
+                    .addComponent(jPanel10, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(34, Short.MAX_VALUE))
+        );
+        jPanel9Layout.setVerticalGroup(
+            jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel9Layout.createSequentialGroup()
+                .addGap(15, 15, 15)
+                .addComponent(jPanel10, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 127, Short.MAX_VALUE)
+                .addContainerGap())
+        );
+
+        jPanel11.setBackground(new java.awt.Color(0, 0, 102));
+
+        lblGambar.setBackground(new java.awt.Color(255, 255, 255));
+        lblGambar.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lblGambar.setForeground(new java.awt.Color(255, 255, 255));
+        lblGambar.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblGambar.setText("gambar");
+
+        lblNamaKota.setBackground(new java.awt.Color(0, 0, 102));
+        lblNamaKota.setFont(new java.awt.Font("Bookman Old Style", 3, 24)); // NOI18N
+        lblNamaKota.setForeground(new java.awt.Color(255, 255, 255));
+        lblNamaKota.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblNamaKota.setText("Kota");
+
+        lblKondisi.setFont(new java.awt.Font("Segoe UI", 3, 16)); // NOI18N
+        lblKondisi.setForeground(new java.awt.Color(255, 255, 255));
+        lblKondisi.setText("Kondisi");
+
+        javax.swing.GroupLayout jPanel11Layout = new javax.swing.GroupLayout(jPanel11);
+        jPanel11.setLayout(jPanel11Layout);
+        jPanel11Layout.setHorizontalGroup(
+            jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel11Layout.createSequentialGroup()
+                .addGap(119, 119, 119)
+                .addComponent(lblGambar, javax.swing.GroupLayout.PREFERRED_SIZE, 229, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(113, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel11Layout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGroup(jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel11Layout.createSequentialGroup()
+                        .addComponent(lblNamaKota, javax.swing.GroupLayout.PREFERRED_SIZE, 314, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(68, 68, 68))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel11Layout.createSequentialGroup()
+                        .addComponent(lblKondisi, javax.swing.GroupLayout.PREFERRED_SIZE, 148, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(125, 125, 125))))
+        );
+        jPanel11Layout.setVerticalGroup(
+            jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel11Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(lblNamaKota, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(lblGambar, javax.swing.GroupLayout.PREFERRED_SIZE, 183, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(lblKondisi, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(16, Short.MAX_VALUE))
+        );
+
+        jPanel5.setBackground(new java.awt.Color(255, 255, 255));
+
+        lblAngin.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblAngin.setForeground(new java.awt.Color(0, 0, 102));
+        lblAngin.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+
+        jLabel1.setFont(new java.awt.Font("Segoe UI", 3, 12)); // NOI18N
+        jLabel1.setText("Angin");
+
+        javax.swing.GroupLayout jPanel5Layout = new javax.swing.GroupLayout(jPanel5);
+        jPanel5.setLayout(jPanel5Layout);
+        jPanel5Layout.setHorizontalGroup(
+            jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel5Layout.createSequentialGroup()
+                .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel5Layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(jLabel1))
+                    .addGroup(jPanel5Layout.createSequentialGroup()
+                        .addGap(20, 20, 20)
+                        .addComponent(lblAngin, javax.swing.GroupLayout.PREFERRED_SIZE, 106, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+        jPanel5Layout.setVerticalGroup(
+            jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel5Layout.createSequentialGroup()
+                .addComponent(jLabel1)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(lblAngin)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+
+        jPanel6.setBackground(new java.awt.Color(255, 255, 255));
+
+        lblKelembapan.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblKelembapan.setForeground(new java.awt.Color(0, 0, 102));
+        lblKelembapan.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+
+        jLabel2.setFont(new java.awt.Font("Segoe UI", 3, 12)); // NOI18N
+        jLabel2.setText("Kelembapan");
+
+        javax.swing.GroupLayout jPanel6Layout = new javax.swing.GroupLayout(jPanel6);
+        jPanel6.setLayout(jPanel6Layout);
+        jPanel6Layout.setHorizontalGroup(
+            jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel6Layout.createSequentialGroup()
+                .addGap(25, 25, 25)
+                .addComponent(lblKelembapan, javax.swing.GroupLayout.PREFERRED_SIZE, 132, javax.swing.GroupLayout.PREFERRED_SIZE))
+            .addGroup(jPanel6Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jLabel2))
+        );
+        jPanel6Layout.setVerticalGroup(
+            jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel6Layout.createSequentialGroup()
+                .addComponent(jLabel2)
+                .addGap(5, 5, 5)
+                .addComponent(lblKelembapan)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+
+        jPanel4.setBackground(new java.awt.Color(255, 255, 255));
+
+        jLabel4.setFont(new java.awt.Font("Segoe UI", 3, 12)); // NOI18N
+        jLabel4.setText("Suhu");
+
+        lblSuhu.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblSuhu.setForeground(new java.awt.Color(0, 0, 102));
+        lblSuhu.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+
+        javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
+        jPanel4.setLayout(jPanel4Layout);
+        jPanel4Layout.setHorizontalGroup(
+            jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel4Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jLabel4)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel4Layout.createSequentialGroup()
+                .addContainerGap(48, Short.MAX_VALUE)
+                .addComponent(lblSuhu, javax.swing.GroupLayout.PREFERRED_SIZE, 84, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap())
+        );
+        jPanel4Layout.setVerticalGroup(
+            jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel4Layout.createSequentialGroup()
+                .addComponent(jLabel4)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(lblSuhu, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE))
+        );
+
+        javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
+        jPanel2.setLayout(jPanel2Layout);
+        jPanel2Layout.setHorizontalGroup(
+            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(jPanel9, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(jPanel2Layout.createSequentialGroup()
+                                .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(18, 18, 18)
+                                .addComponent(jPanel6, javax.swing.GroupLayout.PREFERRED_SIZE, 145, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel2Layout.createSequentialGroup()
+                        .addGap(49, 49, 49)
+                        .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(34, 34, 34)
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jPanel5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jPanel11, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(0, 0, Short.MAX_VALUE)))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+        jPanel2Layout.setVerticalGroup(
+            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addGap(17, 17, 17)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jPanel11, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                    .addComponent(jPanel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jPanel5, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jPanel6, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jPanel9, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+
+        getContentPane().add(jPanel2, java.awt.BorderLayout.CENTER);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+
+    private void btnMuatCSVActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnMuatCSVActionPerformed
+        try (BufferedReader br = new BufferedReader(new FileReader("riwayat.csv"))) {
+            DefaultTableModel model = (DefaultTableModel) tblRiwayat.getModel();
+            model.setRowCount(0);
+            String line;
+            while ((line = br.readLine()) != null) {
+                model.addRow(line.split(","));
+            }
+            JOptionPane.showMessageDialog(this, "Data berhasil dimuat!");
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, "Gagal memuat data!");
+        }
+    }//GEN-LAST:event_btnMuatCSVActionPerformed
+
+    private void btnSimpanCSVActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSimpanCSVActionPerformed
+        try (FileWriter fw = new FileWriter("riwayat.csv")) {
+            DefaultTableModel model = (DefaultTableModel) tblRiwayat.getModel();
+            for (int i = 0; i < model.getRowCount(); i++) {
+                for (int j = 0; j < model.getColumnCount(); j++) {
+                    fw.write(model.getValueAt(i, j).toString() + ",");
+                }
+                fw.write("\n");
+            }
+            JOptionPane.showMessageDialog(this, "Data berhasil disimpan!");
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, "Gagal menyimpan data!");
+        }
+    }//GEN-LAST:event_btnSimpanCSVActionPerformed
+
+    private void btnTambahFavoritActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnTambahFavoritActionPerformed
+
+        String kota = txtNamaKota.getText().trim();
+
+        if (kota.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Masukkan nama kota terlebih dahulu.");
+            return;
+        }
+
+        String sql = "INSERT INTO favorite_city (nama_kota) VALUES (?)";
+
+        try (Connection conn = database.DatabaseConnection.getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setString(1, kota);
+            ps.executeUpdate();
+
+            JOptionPane.showMessageDialog(this, "Kota berhasil ditambahkan ke favorit!");
+
+            // Tambahkan ke combobox tanpa reload penuh
+            cmbKotaFavorit.addItem(kota);
+
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(this, "Gagal menambahkan kota favorit: " + e.getMessage());
+        }
+
+
+    }//GEN-LAST:event_btnTambahFavoritActionPerformed
+
+    private void loadKotaFavorit() {
+
+        cmbKotaFavorit.removeAllItems();
+        String sql = "SELECT nama_kota FROM favorite_city ORDER BY nama_kota ASC";
+
+        try (Connection conn = database.DatabaseConnection.getConnection(); PreparedStatement ps = conn.prepareStatement(sql); ResultSet rs = ps.executeQuery()) {
+
+            while (rs.next()) {
+                cmbKotaFavorit.addItem(rs.getString("nama_kota")); // ✅ ubah di sini
+            }
+
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(this, "Gagal memuat kota favorit: " + e.getMessage());
+        }
+    }
+
+    private void loadRiwayatCuaca() {
+        DefaultTableModel model = (DefaultTableModel) tblRiwayat.getModel();
+        model.setRowCount(0); // Hapus baris lama
+
+        String sql = "SELECT kota, kondisi, suhu, angin, kelembapan FROM weather_history ORDER BY waktu DESC";
+
+        try (Connection conn = database.DatabaseConnection.getConnection(); PreparedStatement ps = conn.prepareStatement(sql); ResultSet rs = ps.executeQuery()) {
+
+            while (rs.next()) {
+                Object[] row = {
+                    rs.getString("kota"),
+                    rs.getString("kondisi"),
+                    rs.getDouble("suhu") + " °C",
+                    rs.getDouble("angin") + " m/s",
+                    rs.getDouble("kelembapan") + " %"
+                };
+                model.addRow(row);
+            }
+
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(this, "Gagal memuat riwayat cuaca: " + e.getMessage());
+        }
+    }
+    private void btnCekCuacaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCekCuacaActionPerformed
+
+        String kota = txtNamaKota.getText().trim();
+
+        // Validasi input
+        if (kota.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Masukkan nama kota terlebih dahulu.");
+            return;
+        }
+
+        // Ambil data dari API (pastikan kamu punya class weatherAPI dan weatherData)
+        weatherData data = weatherAPI.getWeather(kota);
+
+        if (data == null) {
+            JOptionPane.showMessageDialog(this, "Gagal mengambil data cuaca dari API.");
+            return;
+        }
+
+        // ✅ Tampilkan data ke label
+        lblNamaKota.setText(data.getKota());
+        lblKondisi.setText(data.getKondisi());
+        lblSuhu.setText(data.getSuhu() + " °C");
+        lblAngin.setText(data.getAngin() + " m/s");
+        lblKelembapan.setText(data.getKelembapan() + " %");
+
+        // ✅ Tampilkan gambar kondisi cuaca
+        tampilkanGambarCuaca(data.getKondisi());
+
+        // ✅ Simpan hasil pencarian ke database (tabel weather_history)
+        String sql = "INSERT INTO weather_history (kota, kondisi, suhu, angin, kelembapan) VALUES (?, ?, ?, ?, ?)";
+
+        try (Connection conn = database.DatabaseConnection.getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setString(1, data.getKota());
+            ps.setString(2, data.getKondisi());
+            ps.setDouble(3, data.getSuhu());
+            ps.setDouble(4, data.getAngin());
+            ps.setDouble(5, data.getKelembapan());
+            ps.executeUpdate();
+
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(this, "Gagal menyimpan riwayat ke database: " + e.getMessage());
+        }
+
+        // ✅ Tambahkan juga ke tabel GUI
+        DefaultTableModel model = (DefaultTableModel) tblRiwayat.getModel();
+        model.addRow(new Object[]{
+            data.getKota(),
+            data.getKondisi(),
+            data.getSuhu() + " °C",
+            data.getAngin() + " m/s",
+            data.getKelembapan() + " %"
+        });
+
+        // ✅ Muat ulang riwayat dan kota favorit
+        loadRiwayatCuaca();
+
+    }//GEN-LAST:event_btnCekCuacaActionPerformed
+
+    private void tampilkanGambarCuaca(String kondisi) {
+        String kondisiLower = kondisi.toLowerCase();
+        String imageName;
+
+        if (kondisiLower.contains("clear") || kondisiLower.contains("cerah")) {
+            imageName = "cerah.png";
+        } else if (kondisiLower.contains("cloud") || kondisiLower.contains("berawan")) {
+            imageName = "berawan.png";
+        } else if (kondisiLower.contains("light rain") || kondisiLower.contains("drizzle") || kondisiLower.contains("hujan ringan")) {
+            imageName = "hujan_ringan.png";
+        } else if (kondisiLower.contains("rain") || kondisiLower.contains("hujan")) {
+            imageName = "hujan.png";
+        } else if (kondisiLower.contains("snow") || kondisiLower.contains("salju")) {
+            imageName = "salju.png";
+        } else if (kondisiLower.contains("thunder") || kondisiLower.contains("storm") || kondisiLower.contains("badai")) {
+            imageName = "badai.png";
+        } else if (kondisiLower.contains("mist") || kondisiLower.contains("fog") || kondisiLower.contains("kabut")) {
+            imageName = "kabut.png";
+        } else if (kondisiLower.contains("haze")) {
+            imageName = "haze.png";
+        } else if (kondisiLower.contains("smoke")) {
+            imageName = "smoke.png";
+        } else {
+            imageName = "berawan.png"; // default
+        }
+
+        ImageIcon icon = new ImageIcon(getClass().getResource("/resources/images/" + imageName));
+
+        int labelWidth = lblGambar.getWidth();
+        int labelHeight = lblGambar.getHeight();
+        if (labelWidth == 0 || labelHeight == 0) {
+            labelWidth = 150;
+            labelHeight = 150;
+        }
+
+        Image img = icon.getImage().getScaledInstance(labelWidth, labelHeight, Image.SCALE_SMOOTH);
+
+        lblGambar.setText(null);
+        lblGambar.setIcon(new ImageIcon(img));
+
+    }
 
     /**
      * @param args the command line arguments
@@ -77,5 +682,37 @@ public class CekCuacaSederhanaFrame extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnCekCuaca;
+    private javax.swing.JButton btnMuatCSV;
+    private javax.swing.JButton btnSimpanCSV;
+    private javax.swing.JButton btnTambahFavorit;
+    private javax.swing.JComboBox<String> cmbKotaFavorit;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
+    private javax.swing.JPanel jPanel1;
+    private javax.swing.JPanel jPanel10;
+    private javax.swing.JPanel jPanel11;
+    private javax.swing.JPanel jPanel2;
+    private javax.swing.JPanel jPanel3;
+    private javax.swing.JPanel jPanel4;
+    private javax.swing.JPanel jPanel5;
+    private javax.swing.JPanel jPanel6;
+    private javax.swing.JPanel jPanel9;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JTable jTable1;
+    private javax.swing.JLabel lblAngin;
+    private javax.swing.JLabel lblGambar;
+    private javax.swing.JLabel lblKelembapan;
+    private javax.swing.JLabel lblKondisi;
+    private javax.swing.JLabel lblNamaKota;
+    private javax.swing.JLabel lblRiwayatPencarian;
+    private javax.swing.JLabel lblSuhu;
+    private javax.swing.JLabel lblinput;
+    private javax.swing.JLabel lbljudul;
+    private javax.swing.JTable tblRiwayat;
+    private javax.swing.JTextField txtNamaKota;
     // End of variables declaration//GEN-END:variables
 }
